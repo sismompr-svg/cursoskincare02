@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Skincare - Ébanos De Magnolia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 100%);
+        }
+        .font-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f4e5c2 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q40 20 30 35 Q20 20 30 5' fill='none' stroke='%232d5a3d' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .excel-style {
+            background: white;
+            border: 2px solid #217346;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .excel-header {
+            background: linear-gradient(135deg, #217346 0%, #1e6b3f 100%);
+            color: white;
+        }
+        .excel-input {
+            border: 1px solid #d1d5db;
+            transition: all 0.2s;
+        }
+        .excel-input:focus {
+            border-color: #217346;
+            box-shadow: 0 0 0 3px rgba(33, 115, 70, 0.1);
+            outline: none;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .model-image {
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            max-height: 500px;
+            object-fit: contain;
+        }
+        .logo-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 leaf-pattern">
+
+    <!-- Main Container -->
+    <div class="max-w-6xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden relative">
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-green-100 to-transparent rounded-full -mr-32 -mt-32 opacity-50"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-amber-50 to-transparent rounded-full -ml-48 -mb-48 opacity-50"></div>
+        
+        <!-- Header Section with Original Logo -->
+        <div class="relative bg-gradient-to-b from-green-50 to-white border-b border-gray-200 p-8 overflow-hidden">
+            <div class="relative z-10 flex flex-col items-center justify-center">
+                <!-- Logo Original con fondo blanco para mejor visibilidad -->
+                <div class="logo-container shadow-lg border border-gray-100">
+                    <!-- Fallback visual del logo -->
+                    <div class="flex flex-col items-center justify-center px-8 py-4">
+                        <div class="w-24 h-24 bg-green-600 rounded-full flex items-center justify-center mb-3 relative">
+                            <i class="fas fa-spa text-4xl text-white"></i>
+                            <div class="absolute -top-1 -right-1 w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                                <i class="fas fa-plus text-green-600 text-xs"></i>
+                            </div>
+                        </div>
+                        <h1 class="text-4xl font-bold text-gray-900 tracking-wider">ÉBANOS</h1>
+                        <p class="text-red-700 font-semibold text-2xl mt-1">De Magnolia <span class="text-lg">C.A.</span></p>
+                        <div class="w-full h-1 bg-gray-900 my-2"></div>
+                        <p class="text-gray-800 font-medium">RIF. J-40656638-1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="relative grid md:grid-cols-2 gap-0">
+            
+            <!-- Left Content -->
+            <div class="p-8 md:p-12 flex flex-col justify-center relative z-10">
+                <div class="mb-6">
+                    <span class="inline-block px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-semibold tracking-wide mb-4 border border-green-200">
+                        CURSO PRÁCTICO PRESENCIAL
+                    </span>
+                    <h2 class="font-elegant text-5xl md:text-6xl text-green-900 leading-tight mb-2">
+                        Domina el arte del
+                        <span class="block gold-gradient font-bold mt-2">SKINCARE</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 mt-4 font-light italic border-l-4 border-amber-400 pl-4">
+                        De Limpieza Facial Profesional
+                    </p>
+                </div>
+
+                <!-- Temario -->
+                <div class="bg-gradient-to-br from-green-50 to-white p-6 rounded-2xl border border-green-100 shadow-inner mb-6 hover-lift">
+                    <h3 class="text-green-800 font-bold text-lg mb-4 flex items-center">
+                        <i class="fas fa-book-open mr-2 text-amber-500"></i>
+                        TEMARIO
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start group cursor-pointer">
+                            <span class="w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-xs mr-3 mt-0.5 group-hover:bg-amber-500 transition-colors">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span class="text-gray-700 group-hover:text-green-800 transition-colors">Tipos de piel y diagnóstico profesional</span>
+                        </li>
+                        <li class="flex items-start group cursor-pointer">
+                            <span class="w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-xs mr-3 mt-0.5 group-hover:bg-amber-500 transition-colors">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span class="text-gray-700 group-hover:text-green-800 transition-colors">Protocolo paso a paso certificado</span>
+                        </li>
+                        <li class="flex items-start group cursor-pointer">
+                            <span class="w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-xs mr-3 mt-0.5 group-hover:bg-amber-500 transition-colors">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span class="text-gray-700 group-hover:text-green-800 transition-colors">Uso de herramientas y productos premium</span>
+                        </li>
+                        <li class="flex items-start group cursor-pointer">
+                            <span class="w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-xs mr-3 mt-0.5 group-hover:bg-amber-500 transition-colors">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span class="text-gray-700 group-hover:text-green-800 transition-colors">Tratamientos específicos avanzados</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Benefits -->
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="flex items-center gap-2 text-sm text-gray-600 bg-amber-50 p-3 rounded-lg border border-amber-100">
+                        <i class="fas fa-certificate text-amber-600"></i>
+                        <span class="font-medium">Certificado</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-gray-600 bg-amber-50 p-3 rounded-lg border border-amber-100">
+                        <i class="fas fa-book text-amber-600"></i>
+                        <span class="font-medium">Guía Completa</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-gray-600 bg-amber-50 p-3 rounded-lg border border-amber-100">
+                        <i class="fas fa-coffee text-amber-600"></i>
+                        <span class="font-medium">Coffee Break</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-gray-600 bg-amber-50 p-3 rounded-lg border border-amber-100">
+                        <i class="fas fa-gift text-amber-600"></i>
+                        <span class="font-medium">Regalo Sorpresa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual with Model Placeholder -->
+            <div class="relative bg-gradient-to-br from-green-50 via-white to-amber-50 p-8 flex items-center justify-center overflow-hidden">
+                <div class="absolute top-10 right-10 w-32 h-32 border-2 border-green-200 rounded-full opacity-50 float-animation"></div>
+                <div class="absolute bottom-10 left-10 w-24 h-24 border-2 border-amber-200 rounded-full opacity-50 float-animation" style="animation-delay: 2s;"></div>
+                
+                <div class="relative z-10 text-center">
+                    <!-- Model Placeholder -->
+                    <div class="relative">
+                        <div class="w-72 h-96 mx-auto bg-gradient-to-b from-green-100 to-white rounded-3xl shadow-2xl border-4 border-white flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-green-900/20 to-transparent"></div>
+                            <div class="text-center p-6">
+                                <i class="fas fa-user-circle text-9xl text-green-200 mb-4"></i>
+                                <p class="text-green-800 font-elegant text-xl">Espacio para imagen</p>
+                                <p class="text-green-600 text-sm">Modelo/Profesional</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative elements -->
+                        <div class="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-lg border border-amber-200 float-animation z-20">
+                            <i class="fas fa-star text-amber-400 text-xl"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-green-600 text-white p-3 rounded-2xl shadow-lg float-animation z-20" style="animation-delay: 1s;">
+                            <i class="fas fa-leaf text-xl"></i>
+                        </div>
+                        <div class="absolute top-1/2 -right-8 bg-white/80 backdrop-blur p-3 rounded-xl shadow-lg border border-green-200 float-animation z-20" style="animation-delay: 0.5s;">
+                            <i class="fas fa-spa text-green-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Text overlay -->
+                    <div class="mt-6 bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-green-100">
+                        <p class="font-elegant text-2xl text-green-900">Transforma tu pasión</p>
+                        <p class="text-gray-600">en una profesión rentable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Bar -->
+        <div class="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-6">
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-calendar-day text-amber-400 text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Fecha</p>
+                        <p class="font-bold text-lg">Sábado 7 Marzo 2026</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-amber-400 text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Ubicación</p>
+                        <p class="font-bold text-lg">Nueva Bolivia</p>
+                        <p class="text-xs text-gray-400">Diagonal a P@blois</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-clock text-amber-400 text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Horario</p>
+                        <p class="font-bold text-lg">9:00 a.m - 4:00 p.m</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing & CTA Section -->
+        <div class="p-8 md:p-12 bg-gradient-to-b from-white to-green-50">
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- Price Cards -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-green-100 hover-lift relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-green-100 rounded-full -mr-10 -mt-10 opacity-50"></div>
+                        <p class="text-gray-500 text-sm uppercase tracking-wider mb-2">Inversión Total</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-green-800">$55</span>
+                            <span class="text-gray-400">USD</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Precio especial por tiempo limitado</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 flex justify-between items-center">
+                            <span class="text-gray-700"><i class="fas fa-edit text-amber-600 mr-2"></i>Inscripción</span>
+                            <span class="font-bold text-amber-700 text-xl">$15</span>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200 flex justify-between items-center">
+                            <span class="text-gray-700"><i class="fas fa-graduation-cap text-green-600 mr-2"></i>Día del curso</span>
+                            <span class="font-bold text-green-700 text-xl">$40</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="text-center">
+                    <div class="inline-block relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-amber-400 to-green-600 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                        <button onclick="openModal()" class="relative bg-gradient-to-r from-green-700 to-green-800 text-white px-12 py-4 rounded-full font-bold text-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 shine-effect cursor-pointer">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            ¡RESERVA TU CUPO AHORA!
+                        </button>
+                    </div>
+                    <p class="text-gray-500 mt-4 text-sm">Cupo limitado • Confirmación previa requerida</p>
+                </div>
+
+                <!-- Contact Section - Both Numbers -->
+                <div class="mt-10 pt-8 border-t border-gray-200">
+                    <p class="text-gray-500 text-sm uppercase tracking-wider mb-4 text-center">Contactos Directos</p>
+                    <div class="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/56983557963" target="_blank" class="flex items-center justify-center gap-3 text-gray-700 hover:text-green-600 transition-colors group bg-green-50 px-6 py-4 rounded-2xl border border-green-200 hover:bg-green-100 hover-lift">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-500 uppercase font-semibold">WhatsApp</p>
+                                <p class="font-bold text-lg">+56 9 8355 7963</p>
+                            </div>
+                        </a>
+                        
+                        <!-- Phone -->
+                        <a href="tel:04226319012" class="flex items-center justify-center gap-3 text-gray-700 hover:text-green-600 transition-colors group bg-amber-50 px-6 py-4 rounded-2xl border border-amber-200 hover:bg-amber-100 hover-lift">
+                            <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-500 uppercase font-semibold">Teléfono</p>
+                                <p class="font-bold text-lg">04226319012</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-green-900 text-green-100 p-4 text-center text-sm">
+            <p>© 2026 Ébanos De Magnolia C.A. • RIF. J-40656638-1 • Todos los derechos reservados</p>
+        </div>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="reservationModal" class="modal">
+        <div class="excel-style rounded-lg w-full max-w-md mx-4 overflow-hidden transform transition-all scale-95 opacity-0" id="modalContent">
+            <!-- Excel-style Header -->
+            <div class="excel-header px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-file-excel text-xl"></i>
+                    <h3 class="font-bold text-lg">Formulario de Inscripción</h3>
+                </div>
+                <button onclick="closeModal()" class="text-white/80 hover:text-white transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Form Body -->
+            <div class="p-6 space-y-4">
+                <div class="bg-green-50 border-l-4 border-green-500 p-3 mb-4 text-sm text-green-800">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Complete sus datos para enviar la solicitud vía WhatsApp
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre Completo *</label>
+                    <input type="text" id="nombre" class="excel-input w-full px-3 py-2 rounded text-gray-800 bg-white" placeholder="Ej: María González">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Cédula de Identidad *</label>
+                    <input type="text" id="cedula" class="excel-input w-full px-3 py-2 rounded text-gray-800 bg-white" placeholder="Ej: V-12345678">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Número Telefónico *</label>
+                    <input type="tel" id="telefono" class="excel-input w-full px-3 py-2 rounded text-gray-800 bg-white" placeholder="Ej: 04226319012">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Correo Electrónico *</label>
+                    <input type="email" id="correo" class="excel-input w-full px-3 py-2 rounded text-gray-800 bg-white" placeholder="Ej: maria@email.com">
+                </div>
+
+                <div class="pt-4 flex gap-3">
+                    <button onclick="closeModal()" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded hover:bg-gray-50 transition-colors font-medium">
+                        Cancelar
+                    </button>
+                    <button onclick="sendToWhatsApp()" class="flex-1 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded hover:from-green-600 hover:to-green-700 transition-all font-medium shadow-lg flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i>
+                        Enviar a WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/56983557963" target="_blank" class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition-transform shine-effect" title="WhatsApp +56 9 8355 7963">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+        <!-- Phone -->
+        <a href="tel:04226319012" class="w-14 h-14 bg-amber-500 rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition-transform shine-effect" title="Llamar 04226319012">
+            <i class="fas fa-phone text-xl"></i>
+        </a>
+    </div>
+
+    <script>
+        const modal = document.getElementById('reservationModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal() {
+            modal.classList.add('active');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.remove('active');
+            }, 300);
+        }
+
+        function sendToWhatsApp() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const cedula = document.getElementById('cedula').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+
+            // Validación
+            if (!nombre || !cedula || !telefono || !correo) {
+                alert('Por favor complete todos los campos obligatorios (*)');
+                return;
+            }
+
+            // Validación básica de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(correo)) {
+                alert('Por favor ingrese un correo electrónico válido');
+                return;
+            }
+
+            // Crear mensaje
+            const mensaje = `¡Hola! Me gustaría reservar mi cupo para el Curso de Skincare "Domina el arte del Skincare" del día 7 de Marzo 2026.
+
+*Datos de inscripción:*
+📋 *Nombre:* ${nombre}
+🆔 *Cédula:* ${cedula}
+📱 *Teléfono:* ${telefono}
+📧 *Correo:* ${correo}
+
+Quedo atento(a) a los detalles de pago. ¡Gracias!`;
+
+            // Codificar mensaje para URL
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            
+            // Número de WhatsApp Chile (+56 9 8355 7963)
+            const numeroWhatsApp = '56983557963';
+            
+            // Crear enlace de WhatsApp
+            const whatsappURL = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Cerrar modal
+            closeModal();
+            
+            // Limpiar formulario
+            document.getElementById('nombre').value = '';
+            document.getElementById('cedula').value = '';
+            document.getElementById('telefono').value = '';
+            document.getElementById('correo').value = '';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Cerrar con ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
